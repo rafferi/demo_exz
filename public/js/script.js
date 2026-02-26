@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-
     const slider = document.querySelector('.slider');
     if (slider) {
         const slides = document.querySelectorAll('.slide');
@@ -66,4 +65,30 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('mousedown', () => {
+            btn.style.transform = 'scale(0.95)';
+        });
+        btn.addEventListener('mouseup', () => {
+            btn.style.transform = 'scale(1)';
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'scale(1)';
+        });
+    });
+
+
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 100);
+    });
 });
+
+console.log('Скрипт загружен');
